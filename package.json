@@ -81,17 +81,17 @@
     "verify": "pnpm check && pnpm build"
   },
   "devDependencies": {
-    "@types/node": "^26.2.0",
-    "@types/three": "^0.185.4",
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
     "jsdom": "^30.0.1",
-    "playwright": "^1.62.1",
+    "playwright": "^1.65.2",
     "typescript": "~7.0.2",
-    "vite": "^8.2.1",
-    "vitest": "5.0.0"
+    "vite": "^8.4.1",
+    "vitest": "5.1.2"
   },
   "dependencies": {
-    "@tabler/icons": "^3.46.0",
-    "jszip": "^3.10.1",
-    "three": "^0.185.1"
+    "@tabler/icons": "^3.55.0",
+    "jszip": "^3.10.2",
+    "three": "^0.187.0"
   }
 }
