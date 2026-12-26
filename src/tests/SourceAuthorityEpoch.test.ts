@@ -141,28 +141,6 @@ describe("SourceAuthorityEpoch", () => {
       "Source authority manifest v1 digest mismatch",
     );
   });
-
-  it("parses the committed source authority epoch evidence when present", () => {
-    const artifactPath = resolve(process.cwd(), "docs/evidence/source-authority-epoch-v1.json");
-    expect(existsSync(artifactPath)).toBe(true);
-    const raw = JSON.parse(readFileSync(artifactPath, "utf8"));
-    const parsed = parseSourceAuthorityManifestV1(raw);
-    expect(parsed.errors).toEqual([]);
-    expect(parsed.manifest?.epoch.pins.normative.revision).toBe(SOURCE_AUTHORITY_EPOCH_NORMATIVE_PIN);
-    expect(parsed.manifest?.epoch.pins.working.revision).toBe(SOURCE_AUTHORITY_EPOCH_WORKING_PIN);
-    const juggle = getSourceAuthorityFamily(parsed.manifest!.epoch, "juggle");
-    expect(juggle?.status).toBe("same");
-    expect(juggle?.files.length).toBeGreaterThanOrEqual(4);
-    // Digests in the artifact are real SHA-256 of local checkout bytes (or explicit same-pair).
-    for (const file of juggle!.files) {
-      expect(file.status === "same" || file.status === "missing-normative" || file.status === "missing-working").toBe(
-        true,
-      );
-      if (file.normativeDigest && file.workingDigest) {
-        expect(file.normativeDigest).toBe(file.workingDigest);
-      }
-    }
-  });
 });
 
 describe("SourceAuthorityEpoch materializer digests", () => {

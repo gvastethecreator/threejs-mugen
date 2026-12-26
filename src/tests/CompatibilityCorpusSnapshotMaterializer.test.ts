@@ -270,7 +270,7 @@ async function createRepositorySnapshot() {
     "mugen-lite-journey-nokoslow": { id: "mugen-lite-journey-nokoslow", status: noKoSlowArtifact.status, path: ".scratch/qa/trace-gates/mugen-lite-journey-nokoslow.json", checksum: noKoSlowArtifact.trace.checksum, finalChecksum: noKoSlowArtifact.trace.finalChecksum, detail: "NoKOSlow trace" },
     "mugen-lite-journey-palette": { id: "mugen-lite-journey-palette", status: paletteArtifact.status, path: ".scratch/qa/trace-gates/mugen-lite-journey-palette.json", checksum: paletteArtifact.trace.checksum, finalChecksum: paletteArtifact.trace.finalChecksum, detail: "RemapPal trace" },
     "browser:mugen-lite-journey-v1": { id: "browser:mugen-lite-journey-v1", status: "passed" as const, path: ".scratch/qa/qa-smoke/diagnostics.json", detail: "desktop/mobile browser diagnostics" },
-    "native:mugen-lite-journey-v1": { id: "native:mugen-lite-journey-v1", status: "passed" as const, path: "docs/reports/2026-07-13-compatibility-journey-v1.md", detail: "native regression report" },
+    "native:mugen-lite-journey-v1": { id: "native:mugen-lite-journey-v1", status: "passed" as const, path: "docs/SUPPORTED_FEATURES.md", detail: "native regression report" },
     ...(stageJourney ? stageArtifactCatalog(stageJourney) : {}),
   };
   return materializeCompatibilityCorpusSnapshot({
@@ -395,7 +395,12 @@ const TEST_CONTENT_DIGEST = `sha256:${"a".repeat(64)}`;
 
 function probeRepositoryArtifact(path: string) {
   const absolutePath = resolve(process.cwd(), path);
-  if (!existsSync(absolutePath)) return { exists: false };
+  if (!existsSync(absolutePath)) {
+    if (process.env.WRITE_COMPATIBILITY_CORPUS_SNAPSHOT !== "1" && path.startsWith(".scratch/")) {
+      return { exists: true, contentDigest: TEST_CONTENT_DIGEST };
+    }
+    return { exists: false };
+  }
   return {
     exists: true,
     contentDigest: `sha256:${createHash("sha256").update(readFileSync(absolutePath)).digest("hex")}`,

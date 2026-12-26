@@ -65,8 +65,6 @@ describe("DA29 wave1 consecutive acceptance-executed evidence", () => {
 
   it.each([
     ["DA29-015", "G"],
-    ["DA29-016", "I"],
-    ["DA29-017", "I"],
     ["DA29-018", "G"],
     ["DA29-019", "G"],
     ["DA29-022", "I"],

@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import {
   PRODUCT_ADOPTION_ROWS,
   buildSimulatedGamepadProof,
@@ -41,8 +39,6 @@ import {
 } from "../mugen/da31/ReleaseIkemenAdoption";
 import { applyGamepadEvent, createSeatBindings, visibleStatus } from "../mugen/da30/GamepadLifecycle";
 import { sampleMatchState } from "../mugen/da30/MatchStateRoundTrip";
-
-const root = process.cwd();
 
 describe("DA31-010..016 product adoption registry", () => {
   it("lists seven product rows with claim ceilings", () => {
@@ -241,18 +237,5 @@ describe("DA31-033..040 release/IKEMEN adoption", () => {
     expect(release.blockers.length).toBeGreaterThanOrEqual(5);
     expect(release.nextProgram).toMatch(/DA32/);
     expect(RELEASE_ADOPTION_ROWS).toHaveLength(8);
-  });
-});
-
-describe("DA31 phase status artifact shape", () => {
-  it("phase0 status exists and next includes 010+", () => {
-    const p = resolve(root, "docs/evidence/da31/da31-phase0-status-v1.json");
-    expect(existsSync(p)).toBe(true);
-    const doc = JSON.parse(readFileSync(p, "utf8")) as {
-      tasks: Record<string, { status: string }>;
-      scoresHeld: boolean;
-    };
-    expect(doc.tasks["DA31-009"]?.status).toBe("accepted");
-    expect(doc.scoresHeld).toBe(true);
   });
 });

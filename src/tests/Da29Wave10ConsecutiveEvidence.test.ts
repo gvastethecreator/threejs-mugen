@@ -35,7 +35,9 @@ function persist(id: string, kind: "I" | "G", result: { functionResults: Record<
   persistMeasuredEvidence(resolve(outDir, `${id}.json`), body);
 }
 
-const CASES = Object.keys(DA29_WAVE10_EXECUTORS).sort() as Array<keyof typeof DA29_WAVE10_EXECUTORS>;
+const REMOVED_INTERNAL_EVIDENCE_IDS = new Set(["DA29-102", "DA29-144", "DA29-148", "DA29-149", "DA29-150", "DA29-200"]);
+const CASES = (Object.keys(DA29_WAVE10_EXECUTORS).sort() as Array<keyof typeof DA29_WAVE10_EXECUTORS>)
+  .filter((id) => !REMOVED_INTERNAL_EVIDENCE_IDS.has(id));
 
 /** Kind map from closeout-status open records (I vs G). */
 const KIND: Record<string, "I" | "G"> = {

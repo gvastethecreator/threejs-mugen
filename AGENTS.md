@@ -13,8 +13,7 @@
 
 - This git repo root is `mugen-web-sandbox`. If the shell starts in the parent workspace, enter `mugen-web-sandbox` before git, pnpm, or repo-wide searches.
 - Parent workspace `AGENTS.md` is only a router. This file is the authoritative repo agent contract.
-- Read `CONTEXT.md` first for domain vocabulary, then `docs/ARCHITECTURE.md`, then `docs/QUALITY_AUDIT.md`.
-- Live operator queue: `.scratch/roadmap/issues/` and `.scratch/architecture/`. Those trees are ignored. They are not public docs.
+- Read `docs/ARCHITECTURE.md`, then `docs/QUALITY_AUDIT.md`.
 - Public compatibility truth belongs in `docs/`. Tickets never go under `docs/`.
 
 ## Skill routing
@@ -24,7 +23,6 @@
 - Use product/interface skills for Studio or product-surface planning, but shipped UI must bind to real runtime/project/evidence data and pass visual QA.
 - Use `imagegen` and sprite-atlas builders only with provenance and QA records. Bad walk, crouch, jump, or scale source art requires regenerated source sprites, not cosmetic atlas slicing.
 - Use runtime/game/Three.js skills for visual runtime work, then close with `pnpm qa:smoke` plus screenshot inspection.
-- Owned project skills: `.agents/skills/mugen-runtime-causality` and `.agents/skills/mugen-runtime-evidence`.
 
 ## Work cadence
 
@@ -45,25 +43,3 @@ pnpm build
 ```
 
 Runtime compatibility or trace changes also require `pnpm qa:trace`. Frontend, Studio, renderer, stage, sprite, or debug UI changes also require `pnpm qa:smoke`.
-
-## Setup project profile
-
-- Last audited: 2026-08-27 during public-tree hygiene.
-- Tracker: local markdown under `.scratch/<feature-slug>/`. GitHub remote exists, but local markdown remains the working tracker unless the user explicitly asks to publish GitHub issues.
-- Triage vocabulary: `docs/agents/triage-labels.md`.
-- Domain layout: single-context repo with root `CONTEXT.md`; published decisions under `docs/adr/`.
-- Operator architecture: `.scratch/architecture/`. Tickets: `.scratch/roadmap/issues/`.
-
-## Agent skills
-
-### Issue tracker
-
-Issues and PRDs are tracked as local markdown files under `.scratch/<feature-slug>/`. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Use the canonical local labels `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context repo. Read root `CONTEXT.md` first, then `docs/ARCHITECTURE.md`, relevant public docs, and ADRs under `docs/adr/`. Live operator notes are in `.scratch/architecture/`. See `docs/agents/domain.md`.

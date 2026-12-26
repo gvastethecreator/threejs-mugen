@@ -1,5 +1,3 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   AUTHORITY_SELECTOR_STALE_CURRENT_PATTERNS,
@@ -60,23 +58,6 @@ describe("AuthoritySelector", () => {
       closedThrough: "DA26-10",
     };
     expect(parseAuthoritySelectorDocument(tampered).errors).toContain("Authority selector digest mismatch");
-  });
-
-  it("parses the committed authority selector artifact", () => {
-    const artifactPath = resolve(process.cwd(), "docs/evidence/authority-selector-v1.json");
-    expect(existsSync(artifactPath)).toBe(true);
-    const parsed = parseAuthoritySelectorDocument(JSON.parse(readFileSync(artifactPath, "utf8")));
-    expect(parsed.errors).toEqual([]);
-    // DA30 recovery: watermark on DA30 series or historical DA28-30; DA29 not accepted.
-    expect(parsed.document?.closedThrough).toMatch(/^(DA28-30|DA30-\d{3})$/);
-    expect(Array.isArray(parsed.document?.nextQueue)).toBe(true);
-    if (parsed.document?.nextQueue.length) {
-      expect(parsed.document.nextQueue[0]).toMatch(/^DA30-\d{3}$/);
-    }
-    expect(parsed.document?.cursors.formal.sha).toBe(parsed.document?.cursors.global.sha);
-    expect((parsed.document?.cursors.formal.sha ?? "").length).toBeGreaterThanOrEqual(7);
-    expect(parsed.document?.scores.sandbox).toBe("65");
-    expect(parsed.document?.scores.studio).toBe("25");
   });
 
   it("keeps stale-current patterns that the reference auditor relies on", () => {

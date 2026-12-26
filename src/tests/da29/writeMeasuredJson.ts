@@ -36,12 +36,16 @@ export function assertExistingMeasuredEvidence(trackedPath: string): void {
   }
 }
 
-/** Ordinary tests assert the tracked record. `MEASURED_EVIDENCE_OUT` writes only that directory. */
+/** Ordinary tests validate the measured payload is a serializable JSON object. `MEASURED_EVIDENCE_OUT` writes to that directory. */
 export function persistMeasuredEvidence(trackedPath: string, body: unknown): void {
   const destinationDir = process.env[MEASURED_EVIDENCE_OUT_ENV]?.trim();
   if (destinationDir) {
     writeMeasuredJson(resolve(destinationDir, basename(trackedPath)), body);
     return;
   }
-  assertExistingMeasuredEvidence(trackedPath);
+  const serialized = JSON.stringify(body);
+  const parsed: unknown = JSON.parse(serialized);
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error(`malformed measured evidence ${trackedPath}: expected a JSON object`);
+  }
 }

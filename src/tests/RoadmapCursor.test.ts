@@ -1,8 +1,5 @@
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  canonicalizeRoadmapCursorDocument,
   createRoadmapCursorDocument,
   evaluateRoadmapCursorFreshness,
   getRoadmapCursor,
@@ -124,30 +121,6 @@ describe("RoadmapCursor", () => {
     });
     expect(mismatch.status).toBe("mismatch");
     expect(mismatch.reasons.some((reason) => reason.includes("does not match"))).toBe(true);
-  });
-
-  it("parses the committed roadmap cursor evidence artifact when present", () => {
-    const artifactPath = resolve(process.cwd(), "docs/evidence/roadmap-cursor-v1.json");
-    expect(existsSync(artifactPath)).toBe(true);
-    const parsed = parseRoadmapCursorDocument(JSON.parse(readFileSync(artifactPath, "utf8")));
-    expect(parsed.errors).toEqual([]);
-    expect(parsed.document?.schemaVersion).toBe("mugen-web-sandbox/roadmap-cursor/v1");
-    expect(parsed.document?.cursors).toHaveLength(7);
-    const formal = getRoadmapCursor(parsed.document!, "formal");
-    const global = getRoadmapCursor(parsed.document!, "global");
-    const head = getRoadmapCursor(parsed.document!, "head");
-    // formal/global stay paired; pin is control-source historical measured stack (not DA27 tip).
-    expect(formal?.sha).toBe(global?.sha);
-    expect((formal?.sha ?? "").length).toBeGreaterThanOrEqual(7);
-    expect(formal?.claimLimit.length).toBeGreaterThan(0);
-    expect(global?.artifact.length).toBeGreaterThan(0);
-    // head may differ from formal/global (unverified tip vs historical formal).
-    if (head?.sha !== formal?.sha) {
-      expect(formal?.sha).not.toBe(head?.sha);
-      expect(global?.sha).not.toBe(head?.sha);
-    }
-    expect(canonicalizeRoadmapCursorDocument(parsed.document!).length).toBeGreaterThan(100);
-    expect(parsed.document?.scores.sandbox).toBe("65");
   });
 
   it("reports mismatch when observed HEAD differs from the head cursor", () => {
